@@ -1,141 +1,78 @@
-# 🎬 Offline Media Converter & Compressor (مبدل و فشرده‌ساز رسانه)
+# 🎬 Offline Media Converter & Compressor
 
-A powerful, privacy-focused, purely **client-side** media converter and compressor. Built with Next.js 15 and FFmpeg.wasm — all processing happens directly in the browser. No servers, no uploads, no data collection. The interface is designed exclusively for Persian speakers (RTL) with a highly polished, cinematic dark aesthetic and physics-based interactions.
+**Privacy-first, client-side media converter powered by FFmpeg.wasm.** Zero uploads, offline-capable PWA. Persian-first (RTL) with cinematic dark UI.
 
----
+## Features
 
-## ✨ Key Features
-
-- **🔒 Privacy-First (Zero Uploads)** — All conversions happen entirely in the browser via FFmpeg.wasm. Files never leave the device.
-- **📦 Offline-First PWA** — Installable as a Progressive Web App. FFmpeg WASM binaries are permanently cached after first load via Service Worker. Works fully offline.
-- **⚡ Shared Singleton WASM Context** — A single shared FFmpeg instance eliminates dual-load states and memory races.
-- **🧹 Automatic WASM Memory Management** — Object URLs are revoked after each WASM binary load to guarantee zero memory leaks.
-- **🎯 Decoupled Progress Rendering** — Progress indicators update at full FFmpeg speed without triggering full UI re-renders, maintaining a smooth 60FPS.
-- **🌑 Cinematic Dark UI** — Deeply tactile, physics-based glassmorphic interface with dynamic spotlight effects, noise overlays, and reactive components.
-- **🖱️ Kinematic Custom Cursor** — SVG cursor powered by `motion/react` springs: morphs on hover, tilts based on velocity, physically reacts to clicks.
-- **🌐 Persian Localization (RTL)** — Fully optimized for right-to-left reading with the `Vazirmatn` typeface and Persian numeral support.
-- **🍪 GDPR Cookie Consent** — Built-in cookie consent module (banner + settings modal) — no third-party analytics.
+| Feature | Description |
+|---|---|
+| 🔒 **Zero Uploads** | All processing via FFmpeg.wasm in-browser. Files never leave the device. |
+| 📦 **Offline PWA** | Installable. WASM binaries cached after first load. Works fully offline. |
+| ⚡ **Singleton WASM** | Single shared FFmpeg instance. No dual-load races. |
+| 🎯 **60FPS Progress** | Decoupled progress rendering. Full FFmpeg speed without UI jank. |
+| 🌑 **Cinematic UI** | Glassmorphism, noise texture, dynamic spotlight, spring animations. |
+| 🖱️ **Kinematic Cursor** | SVG cursor with spring physics, context-aware morphing, velocity tilt. |
+| 🌐 **RTL Persian** | Vazirmatn typeface, logical CSS properties, Persian numerals. |
 
 ### Supported Formats
 
-| Media Type | Formats |
+| Type | Formats |
 |---|---|
-| **Video** | MP4, WEBM, MKV, AVI |
-| **Audio** | MP3, WAV, AAC, OGG, FLAC, M4A |
-| **Image** | JPEG, PNG, WEBP, GIF |
+| Video | MP4, WEBM, MKV |
+| Audio | MP3, WAV, OGG, FLAC |
+| Image | JPEG, JPG, PNG, WEBP |
 
-> **Note:** PNG alpha-channel flattening is automatically applied before JPEG encoding to avoid transparent-background artifacts.
-
----
-
-## 🛠 Tech Stack
+## Tech Stack
 
 | Category | Technology |
 |---|---|
-| **Framework** | Next.js 15 (App Router) + React 19 |
-| **Media Engine** | `@ffmpeg/ffmpeg` + `@ffmpeg/util` (WebAssembly, multi-threaded) |
-| **Styling** | Tailwind CSS v4 + custom CSS layers |
-| **Animations** | `motion/react` (Framer Motion v12) |
-| **UI Components** | Shadcn UI (customized), `@base-ui/react` (headless), CVA |
-| **Typography** | `next/font/google` — Vazirmatn |
-| **Smooth Scroll** | Lenis |
-| **Testing** | Vitest |
-| **PWA** | Custom Service Worker (Cache API) |
+| Framework | Next.js 15 (App Router) + React 19 |
+| Media Engine | `@ffmpeg/ffmpeg` + `@ffmpeg/util` (WASM, multi-threaded) |
+| Styling | Tailwind CSS v4 + custom CSS layers |
+| Animations | `motion/react` (Framer Motion v12) |
+| UI | Shadcn UI (customized), `@base-ui/react`, CVA |
+| Typography | `next/font/google` — Vazirmatn |
+| Scroll | Lenis |
+| Testing | Vitest |
+| PWA | Custom Service Worker (Cache API) |
 
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js v20+
-- npm
-
-### Installation
+## Getting Started
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Verify baseline with unit tests
-npm run test
-
-# 3. Start the development server
-npm run dev
+npm run test      # Verify baseline
+npm run dev       # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+> Requires COOP/COEP headers for SharedArrayBuffer — set automatically in `next.config.ts`.
 
-> **Important:** The app requires `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` headers (set in `next.config.ts`) for FFmpeg's SharedArrayBuffer multi-threading to work. These are applied automatically in development.
-
-### Available Scripts
+### Scripts
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Start dev server with Turbopack |
+| `npm run dev` | Dev server (Turbopack) |
 | `npm run build` | Production build |
-| `npm run start` | Start production server |
-| `npm run test` | Run Vitest unit tests |
+| `npm run test` | Vitest unit tests |
 | `npm run lint` | ESLint |
-| `npm run clean` | Clean Next.js build cache |
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
-.
-├── app/                        # Next.js App Router
-│   ├── styles/                 # CSS layers (base, shadcn-theme, shadcn-vars)
-│   ├── layout.tsx              # Root layout (RTL, fonts, providers)
-│   ├── page.tsx                # Main converter page
-│   ├── manifest.ts             # PWA manifest
-│   └── offline/page.tsx        # Offline fallback (PWA)
-│
-├── components/
-│   ├── media-converter/        # Core feature: conversion engine + UI
-│   │   ├── core/               # Types, constants, utilities, FFmpeg arg builders
-│   │   ├── hooks/              # useFFmpegContext, useMediaConversion, etc.
-│   │   └── views/              # Upload area, format/quality selectors, editor panel
-│   ├── custom-cursor/          # Kinematic SVG cursor (motion/react spring physics)
-│   ├── cookie-consent/         # GDPR consent banner + settings modal
-│   ├── ui/                     # Generic Shadcn-based UI primitives
-│   └── pwa-register.tsx        # Service Worker registration
-│
-├── public/
-│   ├── sw.js                   # Service Worker entry
-│   ├── sw-constants.js         # Cache name constants
-│   └── sw-handlers.js          # Fetch/install/activate handlers
-│
-├── .agents/skills/             # AI agent skill definitions
-├── plans/                      # Historical implementation plan archive (018 plans)
-├── AGENTS.md                   # AI agent behavioral guidelines (read this first)
-├── ARCHITECTURE.md             # System architecture & data flow
-└── DESIGN.md                   # UI/UX design system & visual guidelines
+app/                        # Next.js App Router
+components/
+  media-converter/          # Core: engine + UI (core/, hooks/, views/)
+  custom-cursor/            # Kinematic SVG cursor
+  cookie-consent/           # GDPR consent module
+  ui/                       # Generic UI primitives
+public/                     # Service Worker files
+.agents/skills/             # AI agent skills (17)
+plans/                      # Implementation plan archive
 ```
 
----
+## AI Agent Guidelines
 
-## 🏗 Architecture Overview
-
-The application is a **Privacy-First, Offline-First Client-Side SPA**:
-
-1. **User drops a file** → File is read as `ArrayBuffer` in the browser
-2. **FFmpeg.wasm** writes it to an in-memory virtual filesystem (MEMFS)
-3. **FFmpeg executes** in a Web Worker (no UI blocking)
-4. **Output file** is read from MEMFS → converted to a Blob → downloadable Object URL
-5. **Service Worker** caches FFmpeg WASM binaries permanently after first download
-
-See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the full deep dive.
-
----
-
-## 🤖 AI Agent Guidelines
-
-If you are an AI agent contributing to this repository:
-
-1. **Read [`AGENTS.md`](./AGENTS.md)** — behavioral rules, code standards, and architectural constraints
-2. **Read [`DESIGN.md`](./DESIGN.md)** — visual design system and RTL rules
-3. **Use `codebase-memory-mcp`** for code discovery before grepping
-4. **Run `npm run test`** after modifying any core utilities or FFmpeg arg builders
-5. **Never** upload files to external servers or introduce backend dependencies
+1. Read `AGENTS.md` — behavioral rules and constraints
+2. Read `DESIGN.md` — visual design system
+3. Use `codebase-memory-mcp` for code discovery
+4. Run `npm run test` after modifying core utilities
+5. Never upload files or introduce backend dependencies

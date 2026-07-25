@@ -1,6 +1,4 @@
 {
-  "name": "Local Media Converter",
-  "description": "Offline audio and video converter with modern dark UI",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "Offline Media Converter & Compressor",
+  "description": "Privacy-first, client-side media converter powered by FFmpeg.wasm. Zero uploads, offline-capable PWA."
 }
