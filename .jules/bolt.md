@@ -1,6 +1,0 @@
-## 2024-07-13 - [Throttle High-Frequency React State Updates]
-**Learning:** In React, hooks that listen to high-frequency events (like FFmpeg progress which emits hundreds of updates per second) cause components consuming those hooks to re-render constantly. This blocks the main thread and causes UI jank.
-**Action:** Always throttle or debounce state updates for high-frequency progress/event listeners in custom hooks. A simple `Date.now()` difference check can reduce re-renders by 80-90% without losing visual smoothness. Ensure to always update state on crucial boundaries (e.g. 0% and 100%) to avoid missing the start or end states.
-## 2024-07-14 - [Memoization of visual components]
-**Learning:** Unmemoized visual components combined with high-frequency hooks cause cascading re-renders across the component tree, leading to significant UI jank and blocking the main thread during heavy operations like FFmpeg media processing.
-**Action:** Always wrap functional UI components with `React.memo()` to ensure they only re-render when their exact props change, and combine this with `useCallback()` on parent event handlers to maintain referential stability. Also, memoize hook return values (like with `useHardwareConfig`) when passing them as props to child components.
