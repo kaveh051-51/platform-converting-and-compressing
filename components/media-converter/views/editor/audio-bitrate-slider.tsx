@@ -32,16 +32,16 @@ export const AudioBitrateSlider = memo(function AudioBitrateSlider({
       </div>
       <div className="relative pt-2 pb-1">
         <input
-          type="range"
-          min="0"
-          max={AUDIO_BITRATES.length - 1}
-          step="1"
-          value={index}
-          onChange={(e) => setTargetQuality(AUDIO_BITRATES[parseInt(e.target.value)].value)}
-          disabled={false}
-          className="w-full accent-zinc-100 cursor-pointer h-2 bg-zinc-800 rounded-lg appearance-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:bg-zinc-100 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-[0_0_10px_rgba(255,255,255,0.3)] hover:[&::-webkit-slider-thumb]:scale-125 [&::-webkit-slider-thumb]:transition-transform"
-          dir="ltr"
-        />
+                  type="range"
+                  min="0"
+                  max={AUDIO_BITRATES.length - 1}
+                  step="1"
+                  value={index}
+                  onChange={(e) => setTargetQuality(AUDIO_BITRATES[parseInt(e.target.value)].value)}
+                  disabled={isConverting || isDone}
+                  className="w-full accent-zinc-100 cursor-pointer h-2 bg-zinc-800 rounded-lg appearance-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:bg-zinc-100 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-[0_0_10px_rgba(255,255,255,0.3)] hover:[&::-webkit-slider-thumb]:scale-125 [&::-webkit-slider-thumb]:transition-transform"
+                  dir="ltr"
+                />
         <div className="flex justify-between mt-2 text-[10px] text-zinc-600 px-1" dir="ltr">
           {AUDIO_BITRATES.map((b, i) => (
             <span key={b.value} className={`transition-colors ${i === index ? "text-zinc-300" : ""}`}>|</span>

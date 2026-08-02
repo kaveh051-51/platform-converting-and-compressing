@@ -39,7 +39,7 @@ export const UploadArea = memo(function UploadArea({
           icon: <Music className="w-8 h-8 text-purple-400" />,
           title: 'انتخاب یا رها کردن فایل صوتی',
           desc: 'پشتیبانی از فرمت‌های MP3, OGG, FLAC, WAV',
-          accept: '.mp3,.ogg,.flac,.wav,.waw',
+          accept: '.mp3,.ogg,.flac,.wav',
           color: 'bg-purple-500/10 text-purple-500'
         };
       case 'image':
@@ -55,7 +55,7 @@ export const UploadArea = memo(function UploadArea({
           icon: <Upload className="w-8 h-8 text-zinc-400" />,
           title: 'انتخاب یا رها کردن فایل',
           desc: 'پشتیبانی از انواع فایل‌های مدیا...',
-          accept: '.mp4,.webm,.mkv,.mp3,.ogg,.flac,.wav,.waw,.png,.jpg,.jpeg,.webp',
+          accept: '.mp4,.webm,.mkv,.mp3,.ogg,.flac,.wav,.png,.jpg,.jpeg,.webp',
           color: 'bg-zinc-800 text-zinc-400'
         };
     }

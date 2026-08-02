@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { FileAudio, FileVideo, X } from 'lucide-react';
+import { FileAudio, FileImage, FileVideo, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { FileDetails } from '../../core/types';
 
@@ -18,6 +18,8 @@ export const FileHeader = memo(function FileHeader({ activeFile, isConverting, r
         <div className="bg-zinc-800 p-3 rounded-2xl">
           {isVideo ? (
             <FileVideo className="w-8 h-8 text-zinc-300" />
+          ) : activeFile.type === 'image' ? (
+            <FileImage className="w-8 h-8 text-zinc-300" />
           ) : (
             <FileAudio className="w-8 h-8 text-zinc-300" />
           )}

@@ -23,7 +23,7 @@ export const QualitySelector = memo(function QualitySelector({
         type="button"
         variant="unstyled"
         onClick={() => setIsFormatOnly(!isFormatOnly)}
-        disabled={false}
+        disabled={isConverting || isDone}
         className={`w-full justify-start h-auto flex-col items-start p-4 rounded-xl transition-all duration-500 relative overflow-hidden border cursor-pointer sm:flex-1 sm:flex sm:flex-col ${
           isFormatOnly
             ? 'bg-gradient-to-br from-emerald-500/15 via-emerald-500/5 to-transparent border-emerald-500/30 text-emerald-50 shadow-[0_12px_40px_rgba(16,185,129,0.1),inset_0_1px_1px_rgba(255,255,255,0.15)] backdrop-blur-2xl ring-1 ring-emerald-500/30'
