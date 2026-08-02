@@ -2,6 +2,10 @@ import React, { useState, useRef, useEffect, createContext, ReactNode, createEle
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 import { toBlobURL } from '@ffmpeg/util';
 import { progressListeners } from './use-ffmpeg-progress';
+import { getLocalCoreFiles, setLocalCoreFiles, clearLocalCoreFiles } from './use-local-ffmpeg-core';
+
+/** Source of the FFmpeg core currently loaded. */
+export type CoreSource = 'local' | 'cdn' | 'loading';
 
 export interface FFmpegContextType {
   isLoadingEngine: boolean;
@@ -9,6 +13,12 @@ export interface FFmpegContextType {
   setEngineError: (err: string | null) => void;
   loadFFmpeg: (background?: boolean) => Promise<FFmpeg>;
   ffmpegRef: React.MutableRefObject<FFmpeg | null>;
+  /** Current core source — 'local' if user-provided files are loaded, 'cdn' otherwise. */
+  coreSource: CoreSource;
+  /** Import local FFmpeg core files (persists to IndexedDB, triggers reload). */
+  importLocalCore: (coreJs: File, coreWasm: File) => Promise<void>;
+  /** Remove local core files and revert to CDN. */
+  removeLocalCore: () => Promise<void>;
 }
 
 export const FFmpegContext = createContext<FFmpegContextType | null>(null);
@@ -19,6 +29,7 @@ export const FFmpegContext = createContext<FFmpegContextType | null>(null);
 export function FFmpegProvider({ children }: { children: ReactNode }) {
   const [isLoadingEngine, setIsLoadingEngine] = useState(false);
   const [engineError, setEngineError] = useState<string | null>(null);
+  const [coreSource, setCoreSource] = useState<CoreSource>('loading');
   const ffmpegRef = useRef<FFmpeg | null>(null);
   const loadPromiseRef = useRef<Promise<FFmpeg> | null>(null);
 
@@ -80,10 +91,20 @@ export function FFmpegProvider({ children }: { children: ReactNode }) {
       let coreURL: string | null = null;
       let wasmURL: string | null = null;
       try {
-        [coreURL, wasmURL] = await Promise.all([
-          fetchWithCache(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
-          fetchWithCache(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm')
-        ]);
+        // 1. Check for locally-imported core files first (offline-first)
+        const localFiles = await getLocalCoreFiles();
+        if (localFiles) {
+          coreURL = URL.createObjectURL(new Blob([localFiles.coreJs], { type: 'text/javascript' }));
+          wasmURL = URL.createObjectURL(new Blob([localFiles.coreWasm], { type: 'application/wasm' }));
+          setCoreSource('local');
+        } else {
+          // 2. Fall back to CDN
+          [coreURL, wasmURL] = await Promise.all([
+            fetchWithCache(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
+            fetchWithCache(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm')
+          ]);
+          setCoreSource('cdn');
+        }
         await ffmpeg.load({
           coreURL,
           wasmURL,
@@ -92,7 +113,8 @@ export function FFmpegProvider({ children }: { children: ReactNode }) {
       } catch (e) {
         console.error("Failed to load FFmpeg", e);
         loadPromiseRef.current = null;
-        setEngineError("خطا در دانلود یا بارگذاری موتور پردازش. لطفا اتصال اینترنت خود را بررسی کنید.");
+        setCoreSource('loading');
+        setEngineError("خطا در دانلود یا بارگذاری موتور پردازش. لطفا اتصال اینترنت خود را بررسی کنید یا فایل‌های محلی موتور پردازش را وارد کنید.");
         throw e;
       } finally {
         if (coreURL) {
@@ -119,13 +141,42 @@ export function FFmpegProvider({ children }: { children: ReactNode }) {
     loadFFmpeg(true).catch(console.error);
   }, [loadFFmpeg]);
 
+  /**
+   * Import local FFmpeg core files: persist to IndexedDB, then reload engine.
+   * @param coreJs - The ffmpeg-core.js File object
+   * @param coreWasm - The ffmpeg-core.wasm File object
+   */
+  const importLocalCore = useCallback(async (coreJs: File, coreWasm: File) => {
+    await setLocalCoreFiles(coreJs, coreWasm);
+    // Reset engine state so next load picks up new local files
+    ffmpegRef.current = null;
+    loadPromiseRef.current = null;
+    setEngineError(null);
+    await loadFFmpeg(false);
+  }, [loadFFmpeg]);
+
+  /**
+   * Remove local core files from IndexedDB and revert to CDN.
+   */
+  const removeLocalCore = useCallback(async () => {
+    await clearLocalCoreFiles();
+    ffmpegRef.current = null;
+    loadPromiseRef.current = null;
+    setCoreSource('loading');
+    setEngineError(null);
+    await loadFFmpeg(false);
+  }, [loadFFmpeg]);
+
   const contextValue = useMemo(() => ({
     isLoadingEngine,
     engineError,
     setEngineError,
     loadFFmpeg,
     ffmpegRef,
-  }), [isLoadingEngine, engineError, loadFFmpeg]);
+    coreSource,
+    importLocalCore,
+    removeLocalCore,
+  }), [isLoadingEngine, engineError, loadFFmpeg, coreSource, importLocalCore, removeLocalCore]);
 
   // eslint-disable-next-line react-hooks/refs
   return createElement(FFmpegContext.Provider, {
