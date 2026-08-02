@@ -71,7 +71,7 @@ plans/                      # Implementation plan archive
 
 ## AI Agent Guidelines
 
-1. Read `AGENTS.md` — behavioral rules and constraints
+1. Read `CLAUDE.md` — behavioral rules and constraints
 2. Read `DESIGN.md` — visual design system
 3. Use `codebase-memory-mcp` for code discovery
 4. Run `npm run test` after modifying core utilities
