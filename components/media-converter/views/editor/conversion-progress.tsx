@@ -29,8 +29,8 @@ export const ConversionProgress = memo(function ConversionProgress({
           handleConvert={handleConvert}
         />
       ) : isConverting || isDone ? (
-        <div className="space-y-4 sm:space-y-5 p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-white/5 bg-gradient-to-br from-black/40 to-zinc-900/40 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.05)]">
-          <div className="flex items-center justify-between gap-3 text-xs sm:text-sm">
+        <div aria-busy={isConverting && !isDone} className="space-y-4 sm:space-y-5 p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-white/5 bg-gradient-to-br from-black/40 to-zinc-900/40 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.05)]">
+          <div role="status" aria-live="polite" className="flex items-center justify-between gap-3 text-xs sm:text-sm">
             <span className="text-zinc-400 flex items-center gap-1.5 text-right min-w-0">
               {!isDone && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)] shrink-0" />}
               <span className="leading-relaxed truncate">

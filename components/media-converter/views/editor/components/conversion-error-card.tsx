@@ -17,7 +17,7 @@ export const ConversionErrorCard = memo(function ConversionErrorCard({
 }: ConversionErrorCardProps) {
   if (engineError) {
     return (
-      <div className="space-y-4 p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-red-500/20 bg-gradient-to-br from-red-950/25 to-zinc-900/40 backdrop-blur-2xl shadow-[0_8px_32px_rgba(239,68,68,0.1),inset_0_1px_1px_rgba(255,255,255,0.05)]">
+      <div role="alert" className="space-y-4 p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-red-500/20 bg-gradient-to-br from-red-950/25 to-zinc-900/40 backdrop-blur-2xl shadow-[0_8px_32px_rgba(239,68,68,0.1),inset_0_1px_1px_rgba(255,255,255,0.05)]">
         <div className="flex items-start gap-3 text-right">
           <TriangleAlert className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
           <div className="space-y-1 text-right">
@@ -38,7 +38,7 @@ export const ConversionErrorCard = memo(function ConversionErrorCard({
 
   if (conversionError) {
     return (
-      <div className="space-y-4 p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-red-500/20 bg-gradient-to-br from-red-950/25 to-zinc-900/40 backdrop-blur-2xl shadow-[0_8px_32px_rgba(239,68,68,0.1),inset_0_1px_1px_rgba(255,255,255,0.05)] text-right">
+      <div role="alert" className="space-y-4 p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-red-500/20 bg-gradient-to-br from-red-950/25 to-zinc-900/40 backdrop-blur-2xl shadow-[0_8px_32px_rgba(239,68,68,0.1),inset_0_1px_1px_rgba(255,255,255,0.05)] text-right">
         <div className="flex items-start gap-3 text-right">
           <TriangleAlert className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
           <div className="space-y-1 text-right">

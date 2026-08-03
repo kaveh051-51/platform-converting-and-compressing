@@ -49,3 +49,9 @@ Thumbs.db
 .jules/
 .antigravityignore
 plans/
+
+# ── Runtime / local binaries ──────────────────────────────────────────
+tools/
+
+# ── Claude Code local dev tooling ─────────────────────────────────────
+.claude/

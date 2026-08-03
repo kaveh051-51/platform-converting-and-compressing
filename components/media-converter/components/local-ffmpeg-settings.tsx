@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
+import { Dialog } from '@base-ui/react';
 import { HardDrive, Cloud, Upload, Trash2, Loader2, CheckCircle2, X, Info } from 'lucide-react';
 import { useFFmpeg } from '../hooks/use-ffmpeg';
 
@@ -76,14 +77,11 @@ export function LocalFFmpegSettings({ isOpen, onClose }: LocalFFmpegSettingsProp
   const SourceIcon = sourceBadge.icon;
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-          onClick={onClose}
+    <Dialog.Root open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }} modal>
+      <Dialog.Portal>
+        <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
+        <Dialog.Popup
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
           dir="rtl"
         >
           <motion.div
@@ -91,21 +89,20 @@ export function LocalFFmpegSettings({ isOpen, onClose }: LocalFFmpegSettingsProp
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.2 }}
-            onClick={(e) => e.stopPropagation()}
             className="w-full max-w-md bg-gradient-to-br from-zinc-900/90 to-zinc-950/90 border border-white/10 rounded-3xl shadow-[0_24px_64px_rgba(0,0,0,0.6)] backdrop-blur-2xl overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between p-5 border-b border-white/5">
-              <h2 className="text-sm font-bold text-zinc-100 flex items-center gap-2">
-                <HardDrive className="w-4 h-4 text-zinc-400" />
+              <Dialog.Title className="text-sm font-bold text-zinc-100 flex items-center gap-2">
+                <HardDrive className="w-4 h-4 text-zinc-400" aria-hidden="true" />
                 تنظیمات موتور پردازش
-              </h2>
-              <button
-                onClick={onClose}
+              </Dialog.Title>
+              <Dialog.Close
+                aria-label="بستن"
                 className="p-1.5 rounded-lg hover:bg-white/5 text-zinc-500 hover:text-zinc-200 transition-colors cursor-pointer"
               >
-                <X className="w-4 h-4" />
-              </button>
+                <X className="w-4 h-4" aria-hidden="true" />
+              </Dialog.Close>
             </div>
 
             <div className="p-5 space-y-5">
@@ -130,10 +127,11 @@ export function LocalFFmpegSettings({ isOpen, onClose }: LocalFFmpegSettingsProp
               <div className="space-y-3">
                 {/* Core JS */}
                 <div>
-                  <label className="text-[11px] text-zinc-500 mb-1.5 block">ffmpeg-core.js</label>
+                  <label className="text-[11px] text-zinc-500 mb-1.5 block" id="core-js-label">ffmpeg-core.js</label>
                   <button
                     onClick={() => coreJsRef.current?.click()}
                     disabled={isImporting || isLoadingEngine}
+                    aria-describedby="core-js-label"
                     className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.02] border border-white/5 hover:border-white/10 hover:bg-white/[0.05] transition-all text-xs text-zinc-300 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer text-right"
                   >
                     <Upload className="w-3.5 h-3.5 shrink-0 text-zinc-500" />
@@ -154,10 +152,11 @@ export function LocalFFmpegSettings({ isOpen, onClose }: LocalFFmpegSettingsProp
 
                 {/* Core WASM */}
                 <div>
-                  <label className="text-[11px] text-zinc-500 mb-1.5 block">ffmpeg-core.wasm</label>
+                  <label className="text-[11px] text-zinc-500 mb-1.5 block" id="core-wasm-label">ffmpeg-core.wasm</label>
                   <button
                     onClick={() => coreWasmRef.current?.click()}
                     disabled={isImporting || isLoadingEngine}
+                    aria-describedby="core-wasm-label"
                     className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.02] border border-white/5 hover:border-white/10 hover:bg-white/[0.05] transition-all text-xs text-zinc-300 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer text-right"
                   >
                     <Upload className="w-3.5 h-3.5 shrink-0 text-zinc-500" />
@@ -179,7 +178,7 @@ export function LocalFFmpegSettings({ isOpen, onClose }: LocalFFmpegSettingsProp
 
               {/* Error message */}
               {error && (
-                <div className="bg-red-950/20 border border-red-900/30 rounded-xl p-3 text-[11px] text-red-300 text-right">
+                <div role="alert" className="bg-red-950/20 border border-red-900/30 rounded-xl p-3 text-[11px] text-red-300 text-right">
                   {error}
                 </div>
               )}
@@ -230,8 +229,8 @@ export function LocalFFmpegSettings({ isOpen, onClose }: LocalFFmpegSettingsProp
               </div>
             </div>
           </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

@@ -47,7 +47,7 @@ function MediaConverterContent() {
               onClick={() => setSettingsOpen(true)}
               className="flex items-center gap-1.5 text-[11px] text-zinc-400 hover:text-zinc-100 transition-all bg-white/[0.02] hover:bg-white/[0.08] px-3 py-2 rounded-xl border border-white/5 hover:border-white/10 backdrop-blur-md shadow-sm cursor-pointer"
             >
-              <Settings className="w-3.5 h-3.5" />
+              <Settings className="w-3.5 h-3.5" aria-hidden="true" />
               موتور پردازش
               <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-medium ${sourceBadgeClass}`}>
                 {coreSource === 'local' ? 'محلی' : coreSource === 'cdn' ? 'CDN' : '...'}
@@ -70,11 +70,12 @@ function MediaConverterContent() {
                 ) : !activeFile ? (
                   <motion.div key="upload-area" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="w-full flex flex-col items-center" dir="rtl">
                     <div className="w-full flex items-center justify-start mb-6">
-                      <button 
-                        onClick={() => setActiveSection(null)} 
+                      <button
+                        onClick={() => setActiveSection(null)}
+                        aria-label="بازگشت به انتخاب نوع فایل"
                         className="flex items-center gap-2 text-zinc-400 hover:text-zinc-100 transition-all text-xs bg-white/[0.02] hover:bg-white/[0.08] px-3.5 py-2 rounded-xl border border-white/5 hover:border-white/10 backdrop-blur-md shadow-sm cursor-pointer"
                       >
-                        <ArrowRight className="w-4 h-4" />بازگشت
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />بازگشت
                       </button>
                     </div>
                     <UploadArea 

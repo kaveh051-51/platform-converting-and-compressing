@@ -36,7 +36,7 @@ export const EditorPanel = memo(function EditorPanel({
       <FileHeader activeFile={activeFile} isConverting={isConverting} resetState={resetState} />
 
       {validationWarning && (
-        <div className="bg-amber-950/20 border border-amber-900/30 rounded-2xl p-4 flex items-start gap-3 text-right text-xs text-amber-300 leading-relaxed shadow-lg shadow-amber-950/5">
+        <div role="alert" className="bg-amber-950/20 border border-amber-900/30 rounded-2xl p-4 flex items-start gap-3 text-right text-xs text-amber-300 leading-relaxed shadow-lg shadow-amber-950/5">
           <AlertCircle className="w-5 h-5 shrink-0 text-amber-400 mt-0.5" />
           <p>{validationWarning}</p>
         </div>

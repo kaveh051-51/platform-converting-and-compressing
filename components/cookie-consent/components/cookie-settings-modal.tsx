@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { motion } from 'motion/react';
+import { Dialog } from '@base-ui/react';
 import { Shield, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -22,20 +24,15 @@ export function CookieSettingsModal({
   onSaveCustom,
   onAcceptAll,
 }: CookieSettingsModalProps) {
+  const [open, setOpen] = useState(true);
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        onClick={onClose}
-        className="absolute inset-0 bg-black/60 backdrop-blur-md"
-      />
-
+    <Dialog.Root open={open} onOpenChange={(o) => { setOpen(o); if (!o) onClose(); }} modal>
+      <Dialog.Portal>
+        <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md" />
+        <Dialog.Popup className="fixed inset-0 z-50 flex items-center justify-center p-4" dir="rtl">
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.95, y: 15 }}
         transition={{ type: 'spring', damping: 28, stiffness: 260 }}
         className="relative w-full max-w-lg rounded-3xl bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 shadow-[0_32px_80px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.06)] overflow-hidden p-6 md:p-8"
         dir="rtl"
@@ -47,23 +44,22 @@ export function CookieSettingsModal({
           }}
         />
 
-        <button
-          onClick={onClose}
-          className="absolute top-5 left-5 p-1.5 rounded-lg border border-white/5 bg-white/[0.02] hover:bg-white/[0.08] hover:border-white/10 text-zinc-400 hover:text-zinc-100 transition-all cursor-pointer"
+        <Dialog.Close
           aria-label="بستن"
+          className="absolute top-5 left-5 p-1.5 rounded-lg border border-white/5 bg-white/[0.02] hover:bg-white/[0.08] hover:border-white/10 text-zinc-400 hover:text-zinc-100 transition-all cursor-pointer"
         >
-          <X className="w-4 h-4" />
-        </button>
+          <X className="w-4 h-4" aria-hidden="true" />
+        </Dialog.Close>
 
         <div className="space-y-6">
           <div className="space-y-1.5 text-start">
-            <h2 className="text-lg md:text-xl font-bold text-zinc-100 flex items-center gap-2">
-              <Shield className="w-5 h-5 text-zinc-400 shrink-0" />
+            <Dialog.Title className="text-lg md:text-xl font-bold text-zinc-100 flex items-center gap-2">
+              <Shield className="w-5 h-5 text-zinc-400 shrink-0" aria-hidden="true" />
               تنظیمات حریم خصوصی و کوکی‌ها
-            </h2>
-            <p className="text-xs text-zinc-400 leading-relaxed font-normal">
+            </Dialog.Title>
+            <Dialog.Description className="text-xs text-zinc-400 leading-relaxed font-normal">
               شما می‌توانید اولویت‌های حریم خصوصی خود را متناسب با نیازتان تنظیم کنید. گزینه‌های انتخابی شما به صورت ایمن روی مرورگر ذخیره خواهند شد.
-            </p>
+            </Dialog.Description>
           </div>
 
           <div className="space-y-4">
@@ -159,7 +155,9 @@ export function CookieSettingsModal({
             </button>
           </div>
         </div>
-      </motion.div>
-    </div>
+        </motion.div>
+        </Dialog.Popup>
+        </Dialog.Portal>
+    </Dialog.Root>
   );
 }

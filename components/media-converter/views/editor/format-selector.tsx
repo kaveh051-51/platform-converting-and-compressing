@@ -26,7 +26,7 @@ export const FormatSelector = memo(function FormatSelector({
   return (
     <div className="space-y-2 sm:h-full sm:flex sm:flex-col">
       <label className="text-sm font-medium text-zinc-400 flex items-center gap-2 shrink-0">
-        <Settings className="w-4 h-4" />
+        <Settings className="w-4 h-4" aria-hidden="true" />
         فرمت خروجی
       </label>
       <div className="grid grid-cols-2 gap-2 sm:flex-1">

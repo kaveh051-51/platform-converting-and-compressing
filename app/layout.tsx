@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Vazirmatn } from 'next/font/google';
+import { MotionConfig } from 'motion/react';
 import './globals.css';
 import { cn } from "@/lib/utils";
 import { CustomCursor } from '@/components/custom-cursor';
@@ -23,6 +24,10 @@ export const metadata: Metadata = {
   },
 };
 
+// Accessibility deviation (WCAG 1.4.4): user zoom is intentionally disabled to keep the
+// FFmpeg WASM / SharedArrayBuffer renderer stable on mobile (no reflow mid-conversion).
+// Re-enable only alongside a fixed-size conversion panel verified under a real conversion;
+// flags will be removed once that becomes the app's approach. See accessibility-audit-report.md #10.
 export const viewport: Viewport = {
   themeColor: '#09090b',
   width: 'device-width',
@@ -35,12 +40,15 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="fa" dir="rtl" className={cn("dark", vazirmatn.variable, vazirmatn.className, "font-sans")}>
       <body className={cn(vazirmatn.className, "font-sans bg-zinc-950 text-zinc-100 selection:bg-zinc-800 selection:text-white")} suppressHydrationWarning>
-        <SmoothScrollProvider>
-          <CustomCursor />
-          <PWARegister />
-          {children}
-          <CookieConsent />
-        </SmoothScrollProvider>
+        {/* Disable motion animation for users who request reduced motion (WCAG 2.3.3) */}
+        <MotionConfig reducedMotion="user">
+          <SmoothScrollProvider>
+            <CustomCursor />
+            <PWARegister />
+            {children}
+            <CookieConsent />
+          </SmoothScrollProvider>
+        </MotionConfig>
       </body>
     </html>
   );

@@ -32,7 +32,7 @@ export const QualitySelector = memo(function QualitySelector({
       >
         <div className="flex items-start justify-between w-full mb-2 gap-4">
           <span className="font-medium flex items-start gap-2 text-right">
-            <Zap className={`w-4 h-4 shrink-0 mt-0.5 ${isFormatOnly ? "text-emerald-400 fill-emerald-400/20" : "text-zinc-500 opacity-50"}`} />
+            <Zap className={`w-4 h-4 shrink-0 mt-0.5 ${isFormatOnly ? "text-emerald-400 fill-emerald-400/20" : "text-zinc-500 opacity-50"}`} aria-hidden="true" />
             <span className="whitespace-normal leading-snug font-bold">تغییر فرمت فایل بدون افت کیفیت اصلی</span>
           </span>
           <div className={`relative mt-1 inline-flex h-5 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-200 ease-in-out ${isFormatOnly ? 'bg-emerald-500' : 'bg-zinc-800'}`}>

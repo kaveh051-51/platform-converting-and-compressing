@@ -31,13 +31,14 @@ export const FileHeader = memo(function FileHeader({ activeFile, isConverting, r
           <p className="text-zinc-500 text-sm mt-1">{activeFile.size}</p>
         </div>
       </div>
-      <Button 
-        variant="unstyled" 
+      <Button
+        variant="unstyled"
         onClick={resetState}
         disabled={isConverting}
+        aria-label={isConverting ? undefined : `حذف فایل ${activeFile.name}`}
         className="size-9 rounded-full flex items-center justify-center text-zinc-400 hover:text-zinc-100 bg-white/[0.02] hover:bg-white/[0.08] border border-white/5 hover:border-white/10 transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
       >
-        <X className="w-4 h-4" />
+        <X className="w-4 h-4" aria-hidden="true" />
       </Button>
     </div>
   );

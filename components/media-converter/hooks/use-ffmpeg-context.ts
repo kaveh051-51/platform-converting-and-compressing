@@ -105,10 +105,16 @@ export function FFmpegProvider({ children }: { children: ReactNode }) {
           ]);
           setCoreSource('cdn');
         }
-        await ffmpeg.load({
-          coreURL,
-          wasmURL,
-        });
+        // ffmpeg.load can hang forever when the provided core files are corrupt or
+        // incompatible (wrong @ffmpeg version / no SharedArrayBuffer). Race it against
+        // a timeout so the caller always settles and the UI never sticks on loading.
+        const LOAD_TIMEOUT_MS = 30_000;
+        await Promise.race([
+          ffmpeg.load({ coreURL, wasmURL }),
+          new Promise((_, reject) =>
+            setTimeout(() => reject(new Error('FFmpeg core load timed out')), LOAD_TIMEOUT_MS)
+          ),
+        ]);
         return ffmpeg;
       } catch (e) {
         console.error("Failed to load FFmpeg", e);

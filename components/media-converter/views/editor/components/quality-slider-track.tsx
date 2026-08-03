@@ -32,6 +32,9 @@ export const QualitySliderTrack = memo(function QualitySliderTrack({
         step="1"
         value={c}
         onChange={handleChange}
+        aria-label="میزان فشرده‌سازی"
+        aria-valuetext={`فشرده‌سازی ${c}٪`}
+        dir="ltr"
         className="w-full accent-white cursor-pointer h-2 bg-transparent rounded-lg appearance-none relative z-10 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-[0_0_15px_rgba(255,255,255,0.4)] [&::-webkit-slider-thumb]:translate-y-[3px] [&::-moz-range-thumb]:translate-y-[3px] hover:[&::-webkit-slider-thumb]:scale-125 active:[&::-webkit-slider-thumb]:scale-110 [&::-webkit-slider-thumb]:transition-all [&::-webkit-slider-thumb]:cursor-grab active:[&::-webkit-slider-thumb]:cursor-grabbing"
       />
 

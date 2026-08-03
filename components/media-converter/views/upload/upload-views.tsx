@@ -15,9 +15,10 @@ interface UploadPlaceholderProps {
 
 export function UploadPlaceholder({ info, fileInputRef, handleDrop }: UploadPlaceholderProps) {
   return (
-    <div 
+    <div
       role="button"
       tabIndex={0}
+      aria-label={info.title}
       className="w-full max-w-md aspect-video border border-dashed focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:outline-none  border-white/10 bg-gradient-to-br from-white/[0.02] to-transparent rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:border-white/25 hover:from-white/[0.06] hover:to-transparent hover:shadow-[0_12px_40px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.03)] backdrop-blur-xl transition-all duration-500 group mb-6 relative overflow-hidden"
       onClick={() => fileInputRef.current?.click()}
       onKeyDown={(e) => {
@@ -41,7 +42,7 @@ export function UploadPlaceholder({ info, fileInputRef, handleDrop }: UploadPlac
 }
 export function ValidationLoading() {
   return (
-    <div className="w-full max-w-md aspect-video border border-zinc-800/80 bg-zinc-900/30 rounded-2xl flex flex-col items-center justify-center p-6 text-center backdrop-blur-md relative overflow-hidden">
+    <div role="status" aria-live="polite" className="w-full max-w-md aspect-video border border-zinc-800/80 bg-zinc-900/30 rounded-2xl flex flex-col items-center justify-center p-6 text-center backdrop-blur-md relative overflow-hidden">
       <div className="absolute -top-12 -left-12 w-24 h-24 bg-white/5 rounded-full blur-2xl" />
       <div className="absolute -bottom-12 -right-12 w-24 h-24 bg-white/5 rounded-full blur-2xl" />
       <Loader2 className="w-10 h-10 text-zinc-400 animate-spin mb-4" />
@@ -61,7 +62,7 @@ interface ValidationErrorProps {
 
 export function ValidationErrorView({ error, fileInputRef, setValidationError }: ValidationErrorProps) {
   return (
-    <div className="w-full max-w-md border border-red-950/40 bg-gradient-to-b from-red-950/20 to-red-950/5 rounded-2xl p-6 text-right backdrop-blur-xl relative overflow-hidden shadow-lg shadow-red-950/10">
+    <div role="alert" className="w-full max-w-md border border-red-950/40 bg-gradient-to-b from-red-950/20 to-red-950/5 rounded-2xl p-6 text-right backdrop-blur-xl relative overflow-hidden shadow-lg shadow-red-950/10">
       <div className="flex items-start gap-4">
         <div className="bg-red-950/30 p-3 rounded-xl border border-red-900/30 shrink-0">
           <AlertCircle className="w-6 h-6 text-red-400" />

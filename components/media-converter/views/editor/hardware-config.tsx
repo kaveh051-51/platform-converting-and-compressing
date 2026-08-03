@@ -85,6 +85,9 @@ export const HardwareConfig = memo(function HardwareConfig({
               value={manualThreads}
               disabled={isConverting}
               onChange={(e) => changeThreads(parseInt(e.target.value, 10))}
+              aria-label="تعداد هسته‌ها"
+              aria-valuetext={`${manualThreads} هسته از ${maxConcurrency}`}
+              dir="ltr"
               className="w-full h-1.5 bg-black/50 rounded-lg appearance-none cursor-pointer accent-white shadow-inner"
             />
           </div>

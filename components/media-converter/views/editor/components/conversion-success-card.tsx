@@ -23,7 +23,7 @@ export const ConversionSuccessCard = memo(function ConversionSuccessCard({
   const savings = 100 - (convertedSizeBytes ? (convertedSizeBytes / originalSize) * 100 : 0);
 
   return (
-    <div className="space-y-3">
+    <div role="alert" className="space-y-3">
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="p-3 sm:p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 backdrop-blur-sm flex items-center justify-between gap-4 text-xs sm:text-sm text-right mt-1">
         <div className="flex flex-col gap-0.5 sm:gap-1 text-right">
           <span className="text-zinc-400 text-[10px] sm:text-xs">حجم فایل جدید:</span>
@@ -45,7 +45,7 @@ export const ConversionSuccessCard = memo(function ConversionSuccessCard({
         )}
       </motion.div>
 
-      <motion.a href={convertedUrl || activeFile.url} download={`${activeFile.name.replace(/\.[^/.]+$/, "")}.${targetFormat.toLowerCase()}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="w-full flex mt-3 sm:mt-4">
+      <motion.a href={convertedUrl || activeFile.url} download={`${activeFile.name.replace(/\.[^/.]+$/, "")}.${targetFormat.toLowerCase()}`} aria-label={`دانلود فایل تبدیل‌شده ${targetFormat}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="w-full flex mt-3 sm:mt-4">
         <Button variant="unstyled" className="w-full py-4 sm:py-5 rounded-xl sm:rounded-2xl bg-gradient-to-br from-emerald-500/15 via-emerald-500/5 to-transparent border border-emerald-500/25 text-emerald-400 hover:from-emerald-500/25 hover:via-emerald-500/10 hover:to-transparent hover:border-emerald-500/40 hover:text-emerald-300 hover:scale-[1.01] active:scale-[0.99] transition-all shadow-[0_8px_32px_rgba(16,185,129,0.1),inset_0_1px_1px_rgba(255,255,255,0.03)] backdrop-blur-2xl ring-1 ring-emerald-500/20 hover:ring-emerald-500/40 text-sm sm:text-base font-bold relative overflow-hidden group cursor-pointer flex items-center justify-center">
           <ArrowDownToLine className="w-4 h-4 sm:w-5 sm:h-5 ml-2 text-emerald-400 group-hover:text-emerald-300 transition-colors" /> دانلود فایل ({targetFormat})
         </Button>

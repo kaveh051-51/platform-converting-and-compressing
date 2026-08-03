@@ -3,6 +3,14 @@
     @apply border-border outline-ring/50;
     font-family: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
   }
+
+  /* High-contrast, visible keyboard focus indicator (WCAG 2.4.7 AA).
+     Falls back to the app's accent color with an offset so it reads clearly
+     against the dark zinc-950 background. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
   body {
     @apply bg-background text-foreground;
   }
@@ -32,6 +40,19 @@
 
   .lenis.lenis-scrolling iframe {
     pointer-events: none;
+  }
+
+  /* Respect users who ask for reduced motion (WCAG 2.3.3 AAA):
+     kill pulsing/progress animations, keep opacity transitions. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   /* Custom Scrollbar */
